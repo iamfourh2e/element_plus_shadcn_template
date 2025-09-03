@@ -31,7 +31,7 @@
   --destructive-foreground: 210 20% 98%;
   --border: 220 13% 91%;
   --input: 220 13% 91%;
-  --ring: 224 71.4% 4.1%;
+  --ring: var(--primary);
   --radius: 0.75rem;  /* Increased from 0.5rem for more curves */
   
   // Success and warning colors
@@ -74,7 +74,7 @@
     --destructive-foreground: 210 20% 98%;
     --border: 215 27.9% 16.9%;
     --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
+    --ring: var(--primary);
     
     // Dark mode shadows
     --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
@@ -701,6 +701,18 @@ body {
 *:focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
+}
+
+/* Prevent double focus outlines on Element Plus wrappers */
+.el-input .el-input__wrapper:focus-visible,
+.el-select .el-input__wrapper:focus-visible,
+.el-select .el-input.is-focus .el-input__wrapper:focus-visible {
+  outline: none;
+}
+
+.el-input .el-input__wrapper.is-focus,
+.el-select .el-input__wrapper.is-focus {
+  outline: none;
 }
 
 // shadcn-style scrollbar

@@ -1,45 +1,53 @@
 <template>
   <div class="inventory-report">
     <!-- Filters specific to Inventory report -->
-    <div class="controls-grid">
-      <div class="control-group">
-        <label class="control-label">Date Range</label>
-        <el-date-picker
-          v-model="dateRange"
-          type="daterange"
-          range-separator="to"
-          start-placeholder="Start date"
-          end-placeholder="End date"
-          format="YYYY-MM-DD"
-          value-format="YYYY-MM-DD"
-          @change="emitRefresh"
-        />
-      </div>
+    <el-row class="controls-grid" :gutter="12">
+      <el-col :xs="24" :sm="12" :md="8">
+        <div class="control-group">
+          <label class="control-label">Date Range</label>
+          <el-date-picker
+            v-model="dateRange"
+            type="daterange"
+            range-separator="to"
+            start-placeholder="Start date"
+            end-placeholder="End date"
+            format="YYYY-MM-DD"
+            value-format="YYYY-MM-DD"
+            @change="emitRefresh"
+          />
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Warehouse</label>
-        <el-select v-model="warehouse" placeholder="All Warehouses" clearable @change="emitRefresh">
-          <el-option label="All Warehouses" value="" />
-          <el-option label="Main Warehouse" value="main" />
-          <el-option label="Secondary Warehouse" value="secondary" />
-        </el-select>
-      </div>
+      <el-col :xs="24" :sm="12" :md="6">
+        <div class="control-group">
+          <label class="control-label">Warehouse</label>
+          <el-select v-model="warehouse" placeholder="All Warehouses" clearable @change="emitRefresh">
+            <el-option label="All Warehouses" value="" />
+            <el-option label="Main Warehouse" value="main" />
+            <el-option label="Secondary Warehouse" value="secondary" />
+          </el-select>
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Category</label>
-        <el-select v-model="category" placeholder="All Categories" clearable filterable @change="emitRefresh">
-          <el-option label="All Categories" value="" />
-          <el-option label="Irrigation" value="irrigation" />
-          <el-option label="Fertilizer" value="fertilizer" />
-          <el-option label="Tools" value="tools" />
-        </el-select>
-      </div>
+      <el-col :xs="24" :sm="12" :md="6">
+        <div class="control-group">
+          <label class="control-label">Category</label>
+          <el-select v-model="category" placeholder="All Categories" clearable filterable @change="emitRefresh">
+            <el-option label="All Categories" value="" />
+            <el-option label="Irrigation" value="irrigation" />
+            <el-option label="Fertilizer" value="fertilizer" />
+            <el-option label="Tools" value="tools" />
+          </el-select>
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Show Inactive Items</label>
-        <el-switch v-model="showInactive" @change="emitRefresh" />
-      </div>
-    </div>
+      <el-col :xs="24" :sm="12" :md="4">
+        <div class="control-group">
+          <label class="control-label">Show Inactive Items</label>
+          <el-switch v-model="showInactive" @change="emitRefresh" />
+        </div>
+      </el-col>
+    </el-row>
 
     <ReportViewer
       ref="viewerRef"
@@ -99,7 +107,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import ReportViewer from '../ReportViewer.vue'
 
 const props = defineProps<{ layout: 'portrait' | 'landscape' }>()
@@ -134,7 +142,7 @@ defineExpose({
 </script>
 
 <style scoped>
-.controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.controls-grid { margin-bottom: 1rem; }
 .control-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .control-label { font-weight: 500; color: hsl(var(--foreground)); }
 

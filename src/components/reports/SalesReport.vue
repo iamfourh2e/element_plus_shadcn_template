@@ -1,51 +1,60 @@
 <template>
   <div class="sales-report">
     <!-- Filters specific to Sales report -->
-    <div class="controls-grid">
-      <div class="control-group">
-        <label class="control-label">Date Range</label>
-        <el-date-picker
-          v-model="dateRange"
-          type="daterange"
-          range-separator="to"
-          start-placeholder="Start date"
-          end-placeholder="End date"
-          format="YYYY-MM-DD"
-          value-format="YYYY-MM-DD"
-          @change="emitRefresh"
-        />
-      </div>
+    <el-row class="controls-grid" :gutter="12">
+      <el-col :xs="24" :sm="12" :md="8">
+        <div class="control-group">
+          <label class="control-label">Date Range</label>
+          <el-date-picker
+            v-model="dateRange"
+            type="daterange"
+            style="width: 95%;"
+            range-separator="to"
+            start-placeholder="Start date"
+            end-placeholder="End date"
+            format="YYYY-MM-DD"
+            value-format="YYYY-MM-DD"
+            @change="emitRefresh"
+          />
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Customer</label>
-        <el-select v-model="customer" placeholder="All Customers" clearable filterable @change="emitRefresh">
-          <el-option label="All Customers" value="" />
-          <el-option label="Garden Center ABC" value="garden-center-abc" />
-          <el-option label="Landscape Pro" value="landscape-pro" />
-        </el-select>
-      </div>
+      <el-col :xs="24" :sm="12" :md="6">
+        <div class="control-group">
+          <label class="control-label">Customer</label>
+          <el-select v-model="customer" placeholder="All Customers" clearable filterable @change="emitRefresh">
+            <el-option label="All Customers" value="" />
+            <el-option label="Garden Center ABC" value="garden-center-abc" />
+            <el-option label="Landscape Pro" value="landscape-pro" />
+          </el-select>
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Status</label>
-        <el-select v-model="status" placeholder="Any Status" clearable @change="emitRefresh">
-          <el-option label="Any" value="" />
-          <el-option label="Paid" value="paid" />
-          <el-option label="Unpaid" value="unpaid" />
-          <el-option label="Refunded" value="refunded" />
-        </el-select>
-      </div>
+      <el-col :xs="24" :sm="12" :md="5">
+        <div class="control-group">
+          <label class="control-label">Status</label>
+          <el-select v-model="status" placeholder="Any Status" clearable @change="emitRefresh">
+            <el-option label="Any" value="" />
+            <el-option label="Paid" value="paid" />
+            <el-option label="Unpaid" value="unpaid" />
+            <el-option label="Refunded" value="refunded" />
+          </el-select>
+        </div>
+      </el-col>
 
-      <div class="control-group">
-        <label class="control-label">Payment Method</label>
-        <el-select v-model="paymentMethod" placeholder="Any Method" clearable @change="emitRefresh">
-          <el-option label="Any" value="" />
-          <el-option label="Cash" value="cash" />
-          <el-option label="Card" value="card" />
-          <el-option label="ABA Bank" value="aba" />
-          <el-option label="KHQR" value="khqr" />
-        </el-select>
-      </div>
-    </div>
+      <el-col :xs="24" :sm="12" :md="5">
+        <div class="control-group">
+          <label class="control-label">Payment Method</label>
+          <el-select v-model="paymentMethod" placeholder="Any Method" clearable @change="emitRefresh">
+            <el-option label="Any" value="" />
+            <el-option label="Cash" value="cash" />
+            <el-option label="Card" value="card" />
+            <el-option label="ABA Bank" value="aba" />
+            <el-option label="KHQR" value="khqr" />
+          </el-select>
+        </div>
+      </el-col>
+    </el-row>
 
     <ReportViewer
       ref="viewerRef"
@@ -140,7 +149,7 @@ defineExpose({
 </script>
 
 <style scoped>
-.controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.controls-grid { margin-bottom: 1rem; }
 .control-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .control-label { font-weight: 500; color: hsl(var(--foreground)); }
 
