@@ -1,0 +1,730 @@
+// Import map module for deep-merge
+@use 'sass:map';
+
+// shadcn/ui inspired color system
+:root {
+  // Font configuration
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  line-height: 1.5;
+  
+  // shadcn/ui color palette
+  --background: 0 0% 100%;
+  --foreground: 224 71.4% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 71.4% 4.1%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 71.4% 4.1%;
+  --primary: 220.9 39.3% 11%;
+  --primary-foreground: 210 20% 98%;
+  --secondary: 220 14.3% 95.9%;
+  --secondary-foreground: 220.9 39.3% 11%;
+  --muted: 220 14.3% 95.9%;
+  --muted-foreground: 220 8.9% 46.1%;
+  --accent: 220 14.3% 95.9%;
+  --accent-foreground: 220.9 39.3% 11%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 20% 98%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 224 71.4% 4.1%;
+  --radius: 0.75rem;  /* Increased from 0.5rem for more curves */
+  
+  // Success and warning colors
+  --success: 142.1 76.2% 36.3%;
+  --success-foreground: 355.7 100% 97.3%;
+  --warning: 47.9 95.8% 53.1%;
+  --warning-foreground: 26 83.3% 14.1%;
+  --info: 199.89 89.09% 52.35%;
+  --info-foreground: 210 20% 98%;
+  
+  // Additional shadcn colors
+  --card-border: 220 13% 91%;
+  --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --card-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+// Dark mode colors
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 20% 98%;
+    --primary-foreground: 220.9 39.3% 11%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 216 12.2% 83.9%;
+    
+    // Dark mode shadows
+    --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --card-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.15);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  }
+}
+
+// Apply Roboto to body and common elements
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+// Utility classes for shadcn-style colors
+.bg-background { background-color: hsl(var(--background)); }
+.bg-foreground { background-color: hsl(var(--foreground)); }
+.bg-card { background-color: hsl(var(--card)); }
+.bg-primary { background-color: hsl(var(--primary)); }
+.bg-secondary { background-color: hsl(var(--secondary)); }
+.bg-muted { background-color: hsl(var(--muted)); }
+.bg-accent { background-color: hsl(var(--accent)); }
+.bg-destructive { background-color: hsl(var(--destructive)); }
+.bg-success { background-color: hsl(var(--success)); }
+.bg-warning { background-color: hsl(var(--warning)); }
+.bg-info { background-color: hsl(var(--info)); }
+
+.text-foreground { color: hsl(var(--foreground)); }
+.text-primary { color: hsl(var(--primary)); }
+.text-primary-foreground { color: hsl(var(--primary-foreground)); }
+.text-secondary { color: hsl(var(--secondary-foreground)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+.text-accent-foreground { color: hsl(var(--accent-foreground)); }
+.text-destructive { color: hsl(var(--destructive)); }
+.text-success { color: hsl(var(--success)); }
+.text-warning { color: hsl(var(--warning)); }
+.text-info { color: hsl(var(--info)); }
+
+.border-border { border-color: hsl(var(--border)); }
+.border-input { border-color: hsl(var(--input)); }
+
+// shadcn-style utility classes with more curves
+.rounded { border-radius: hsl(var(--radius)); }
+.rounded-sm { border-radius: calc(hsl(var(--radius)) - 0.25rem); }
+.rounded-md { border-radius: calc(hsl(var(--radius)) - 0.125rem); }
+.rounded-lg { border-radius: calc(hsl(var(--radius)) + 0.125rem); }
+.rounded-xl { border-radius: calc(hsl(var(--radius)) + 0.25rem); }
+.rounded-2xl { border-radius: calc(hsl(var(--radius)) + 0.5rem); }
+.rounded-full { border-radius: 9999px; }
+
+.shadow { box-shadow: hsl(var(--shadow)); }
+.shadow-sm { box-shadow: hsl(var(--shadow-sm)); }
+.shadow-md { box-shadow: hsl(var(--shadow-md)); }
+.shadow-lg { box-shadow: hsl(var(--shadow-lg)); }
+.shadow-xl { box-shadow: hsl(var(--shadow-xl)); }
+
+// Element Plus component styling with shadcn colors
+.el-button,
+.el-input,
+.el-select,
+.el-menu,
+.el-card,
+.el-dialog,
+.el-table,
+.el-form {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+// Enhanced Element Plus Button styling (shadcn-style with curves)
+.el-button {
+  border-radius: calc(hsl(var(--radius)) + 0.125rem) !important;  /* More curved buttons by default */
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  
+  &:not(.is-disabled) {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: hsl(var(--shadow-md));
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+  
+  // Primary button
+  &.el-button--primary {
+    background-color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--primary) / 0.9);
+      border-color: hsl(var(--primary) / 0.9);
+    }
+  }
+  
+  // Secondary button
+  &.el-button--default {
+    background-color: hsl(var(--secondary));
+    border-color: hsl(var(--border));
+    color: hsl(var(--secondary-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--secondary) / 0.8);
+      border-color: hsl(var(--border) / 0.8);
+    }
+  }
+  
+  // Success button
+  &.el-button--success {
+    background-color: hsl(var(--success));
+    border-color: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--success) / 0.9);
+      border-color: hsl(var(--success) / 0.9);
+    }
+  }
+  
+  // Danger button
+  &.el-button--danger {
+    background-color: hsl(var(--destructive));
+    border-color: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--destructive) / 0.9);
+      border-color: hsl(var(--destructive) / 0.9);
+    }
+  }
+  
+  // Warning button
+  &.el-button--warning {
+    background-color: hsl(var(--warning));
+    border-color: hsl(var(--warning));
+    color: hsl(var(--warning-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--warning) / 0.9);
+      border-color: hsl(var(--warning) / 0.9);
+    }
+  }
+  
+  // Info button
+  &.el-button--info {
+    background-color: hsl(var(--info));
+    border-color: hsl(var(--info));
+    color: hsl(var(--info-foreground));
+    
+    &:hover {
+      background-color: hsl(var(--info) / 0.9);
+      border-color: hsl(var(--info) / 0.9);
+    }
+  }
+}
+
+// Enhanced Element Plus Input styling (shadcn-style with curves)
+.el-input {
+  .el-input__wrapper {
+    border-radius: calc(hsl(var(--radius)) + 0.125rem) !important;  /* More curved inputs by default */
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--background));
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: hsl(var(--shadow-sm));
+    
+    &:hover {
+      border-color: hsl(var(--border) / 0.8);
+    }
+    
+    &.is-focus {
+      border-color: hsl(var(--ring));
+      box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+    }
+  }
+  
+  .el-input__inner {
+    color: hsl(var(--foreground));
+    
+    &::placeholder {
+      color: hsl(var(--muted-foreground));
+    }
+  }
+}
+
+// Enhanced Element Plus Select styling (shadcn-style with curves)
+.el-select {
+  .el-input__wrapper {
+    border-radius: calc(hsl(var(--radius)) + 0.125rem) !important;  /* More curved selects by default */
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--background));
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: hsl(var(--shadow-sm));
+    
+    &:hover {
+      border-color: hsl(var(--border) / 0.8);
+    }
+    
+    &.is-focus {
+      border-color: hsl(var(--ring));
+      box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+    }
+  }
+}
+
+// Enhanced Element Plus Card styling (shadcn-style with curves)
+.el-card {
+  border-radius: calc(hsl(var(--radius)) + 0.25rem) !important;  /* More curved cards by default */
+  border: 1px solid hsl(var(--card-border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: hsl(var(--card-shadow));
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    box-shadow: hsl(var(--card-shadow-lg));
+  }
+  
+  .el-card__header {
+    border-bottom: 1px solid hsl(var(--border));
+    background-color: hsl(var(--muted));
+    padding: 1rem 1.5rem;
+    border-radius: calc(hsl(var(--radius)) + 0.25rem) calc(hsl(var(--radius)) + 0.25rem) 0 0;  /* Rounded top corners */
+    
+    .el-card__title {
+      color: hsl(var(--foreground));
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+  
+  .el-card__body {
+    padding: 1.5rem;
+  }
+}
+
+// Enhanced Element Plus Dialog styling (shadcn-style with curves)
+.el-dialog {
+  border-radius: calc(hsl(var(--radius)) + 0.5rem) !important;  /* More curved dialogs by default */
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: hsl(var(--shadow-xl));
+  
+  .el-dialog__header {
+    border-bottom: 1px solid hsl(var(--border));
+    background-color: hsl(var(--muted));
+    padding: 1rem 1.5rem;
+    border-radius: calc(hsl(var(--radius)) + 0.5rem) calc(hsl(var(--radius)) + 0.5rem) 0 0;  /* Rounded top corners */
+    
+    .el-dialog__title {
+      color: hsl(var(--foreground));
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+  
+  .el-dialog__body {
+    padding: 1.5rem;
+  }
+  
+  .el-dialog__footer {
+    border-top: 1px solid hsl(var(--border));
+    background-color: hsl(var(--muted));
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 calc(hsl(var(--radius)) + 0.5rem) calc(hsl(var(--radius)) + 0.5rem);  /* Rounded bottom corners */
+  }
+}
+
+// Enhanced Element Plus Table styling (shadcn-style with curves)
+.el-table {
+  border-radius: calc(hsl(var(--radius)) + 0.25rem) !important;  /* More curved tables by default */
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  overflow: hidden;  /* Ensure rounded corners are visible */
+  
+  .el-table__header {
+    background-color: hsl(var(--muted));
+    
+    th {
+      background-color: hsl(var(--muted));
+      color: hsl(var(--foreground));
+      font-weight: 600;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+  }
+  
+  .el-table__body {
+    tr {
+      &:hover {
+        background-color: hsl(var(--muted) / 0.5);
+      }
+      
+      td {
+        border-bottom: 1px solid hsl(var(--border));
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+// Enhanced Element Plus Menu styling (shadcn-style with curves)
+.el-menu {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(hsl(var(--radius)) + 0.25rem) !important;  /* More curved menus by default */
+  
+  .el-menu-item {
+    color: hsl(var(--foreground));
+    border-radius: calc(hsl(var(--radius)) - 0.125rem) !important;  /* Curved menu items by default */
+    margin: 0.25rem 0.5rem;
+    
+    &:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+    
+    &.is-active {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+    }
+  }
+}
+
+// Enhanced Element Plus Form styling (shadcn-style with curves)
+.el-form {
+  .el-form-item__label {
+    color: hsl(var(--foreground));
+    font-weight: 500;
+  }
+  
+  .el-form-item__error {
+    color: hsl(var(--destructive));
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+}
+
+// Enhanced Element Plus Pagination styling (shadcn-style with curves)
+.el-pagination {
+  .el-pager li {
+    border-radius: calc(hsl(var(--radius)) - 0.125rem) !important;  /* More curved pagination by default */
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    
+    &:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+    
+    &.active {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+    }
+  }
+}
+
+// Enhanced Element Plus Tabs styling (shadcn-style with curves)
+.el-tabs {
+  .el-tabs__header {
+    border-bottom: 1px solid hsl(var(--border));
+    
+    .el-tabs__item {
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+      border-radius: calc(hsl(var(--radius)) - 0.25rem) calc(hsl(var(--radius)) - 0.25rem) 0 0 !important;  /* Rounded top corners by default */
+      
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+      
+      &.is-active {
+        color: hsl(var(--primary));
+      }
+    }
+    
+    .el-tabs__active-bar {
+      background-color: hsl(var(--primary));
+      border-radius: 2px;  /* Slightly rounded active bar */
+    }
+  }
+  
+  .el-tabs__content {
+    padding: 1rem 0;
+  }
+}
+
+// Enhanced Element Plus Message styling (shadcn-style with curves)
+.el-message {
+  border-radius: calc(hsl(var(--radius)) + 0.25rem) !important;  /* More curved messages by default */
+  border: 1px solid hsl(var(--border));
+  box-shadow: hsl(var(--shadow-lg));
+  
+  &.el-message--success {
+    background-color: hsl(var(--success) / 0.1);
+    border-color: hsl(var(--success));
+    color: hsl(var(--success));
+  }
+  
+  &.el-message--warning {
+    background-color: hsl(var(--warning) / 0.1);
+    border-color: hsl(var(--warning));
+    color: hsl(var(--warning));
+  }
+  
+  &.el-message--error {
+    background-color: hsl(var(--destructive) / 0.1);
+    border-color: hsl(var(--destructive));
+    color: hsl(var(--destructive));
+  }
+  
+  &.el-message--info {
+    background-color: hsl(var(--info) / 0.1);
+    border-color: hsl(var(--info));
+    color: hsl(var(--info));
+  }
+}
+
+// Enhanced Element Plus Notification styling (shadcn-style with curves)
+.el-notification {
+  border-radius: calc(hsl(var(--radius)) + 0.25rem) !important;  /* More curved notifications by default */
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: hsl(var(--shadow-lg));
+  
+  .el-notification__title {
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+  
+  .el-notification__content {
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+// Enhanced Element Plus Loading styling (shadcn-style with curves)
+.el-loading-mask {
+  background-color: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(4px);
+  border-radius: hsl(var(--radius)) !important;  /* Rounded loading mask by default */
+}
+
+// Enhanced Element Plus Tooltip styling (shadcn-style with curves)
+.el-tooltip__popper {
+  border-radius: calc(hsl(var(--radius)) + 0.125rem) !important;  /* More curved tooltips by default */
+  background-color: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border: 1px solid hsl(var(--border));
+  box-shadow: hsl(var(--shadow-lg));
+}
+
+// Enhanced Element Plus Dropdown styling (shadcn-style with curves)
+.el-dropdown-menu {
+  border-radius: calc(hsl(var(--radius)) + 0.125rem) !important;  /* More curved dropdowns by default */
+  background-color: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border: 1px solid hsl(var(--border));
+  box-shadow: hsl(var(--shadow-lg));
+  
+  .el-dropdown-menu__item {
+    color: hsl(var(--popover-foreground));
+    border-radius: calc(hsl(var(--radius)) - 0.25rem) !important;  /* Curved dropdown items by default */
+    
+    &:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+  }
+}
+
+// Additional Element Plus components with default curves
+.el-tag {
+  border-radius: calc(hsl(var(--radius)) - 0.125rem) !important;  /* Curved tags by default */
+}
+
+.el-progress {
+  .el-progress-bar__outer {
+    border-radius: hsl(var(--radius)) !important;  /* Curved progress bars by default */
+  }
+  
+  .el-progress-bar__inner {
+    border-radius: hsl(var(--radius)) !important;
+  }
+}
+
+.el-skeleton {
+  .el-skeleton__item {
+    border-radius: hsl(var(--radius)) !important;  /* Curved skeleton items by default */
+  }
+}
+
+// .el-switch {
+//   .el-switch__core {
+//     border-radius: 9999px !important;  /* Fully rounded switches by default */
+//   }
+// }
+
+.el-checkbox {
+  .el-checkbox__inner {
+    border-radius: calc(hsl(var(--radius)) - 0.25rem) !important;  /* Curved checkboxes by default */
+  }
+}
+
+.el-radio {
+  .el-radio__inner {
+    border-radius: 50% !important;  /* Circular radio buttons by default */
+  }
+}
+
+.el-slider {
+  .el-slider__runway {
+    border-radius: hsl(var(--radius)) !important;  /* Curved sliders by default */
+  }
+  
+  .el-slider__bar {
+    border-radius: hsl(var(--radius)) !important;
+  }
+  
+  .el-slider__button {
+    border-radius: 50% !important;  /* Circular slider buttons by default */
+  }
+}
+
+.el-rate {
+  .el-rate__item .el-rate__icon {
+    border-radius: calc(hsl(var(--radius)) - 0.25rem) !important;  /* Curved rating stars by default */
+  }
+}
+
+.el-color-picker {
+  .el-color-picker__trigger {
+    border-radius: hsl(var(--radius)) !important;  /* Curved color pickers by default */
+  }
+}
+
+.el-timeline {
+  .el-timeline-item__node {
+    border-radius: 50% !important;  /* Circular timeline nodes by default */
+  }
+}
+
+.el-steps {
+  .el-step__icon {
+    border-radius: 50% !important;  /* Circular step icons by default */
+  }
+}
+
+// Global curved styling for any other Element Plus components
+[class*="el-"] {
+  border-radius: hsl(var(--radius)) !important;  /* Default curved radius for all Element Plus components */
+}
+
+// Override for specific components that need different radius
+.el-avatar {
+  border-radius: 50% !important;  /* Keep avatars circular */
+}
+
+.el-badge {
+  border-radius: 50% !important;  /* Keep badges circular */
+}
+
+// shadcn-style animations and transitions
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Apply animations to Element Plus components
+.el-fade-in-linear-enter-active,
+.el-fade-in-linear-leave-active {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.el-zoom-in-center-enter-active,
+.el-zoom-in-center-leave-active {
+  animation: scaleIn 0.2s ease-out;
+}
+
+// shadcn-style focus states
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+// shadcn-style scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+  
+  &:hover {
+    background: hsl(var(--border) / 0.8);
+  }
+}
+
+// shadcn-style selection
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+}
